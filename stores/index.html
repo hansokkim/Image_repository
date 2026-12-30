@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>해피두배더 8개 매장 안내</title>
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --ok: #15803D;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --ok: #4ADE80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .count {
+      font-size: 14px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--quiet);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .link-btn.primary {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .link-btn:active, .chip:active, .action-btn:active {
+      transform: scale(.97);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .store {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .store-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .store-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .region {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      background: var(--fill);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .addr {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--quiet);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .action-btn {
+      flex: 1;
+      appearance: none;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .action-btn.map {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .action-btn.copied {
+      color: var(--ok);
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.5;
+      padding: 4px 8px 0;
+    }
+    .foot a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="hero-top">
+        <h1>해피두배더 오프라인 매장</h1>
+        <span class="count">총 8곳 · 주식회사 날라온</span>
+      </div>
+      <p class="sub">혜택 두 배 더, 행복 두 배 더! 가까운 무인매장을 찾아보시거나 공식 스마트스토어·유튜브 채널로 이어서 만나보세요.</p>
+      <div class="links">
+        <a class="link-btn primary" href="https://smartstore.naver.com/nalraon">스마트스토어</a>
+        <a class="link-btn" href="https://www.youtube.com/@%ED%95%B4%ED%94%BC%EB%91%90%EB%B0%B0%EB%8D%94">해피두배더 유튜브</a>
+        <a class="link-btn" href="https://www.youtube.com/@MelodyCafe365Music">Melody Cafe</a>
+      </div>
+    </section>
+
+    <div class="chips" role="tablist" aria-label="지역 필터">
+      <button class="chip active" type="button" data-filter="all">전체 8</button>
+      <button class="chip" type="button" data-filter="suji">용인 수지 7</button>
+      <button class="chip" type="button" data-filter="seosan">서산 1</button>
+    </div>
+
+    <section class="grid" id="storeGrid" aria-live="polite"></section>
+
+    <p class="foot">
+      대표 문의 <a href="tel:01058240179">010-5824-0179</a> · 주소·지도 출처: Kakao Map<br>
+      운영: 주식회사 날라온 · 혜택 두 배 더, 행복 두 배 더
+    </p>
+  </main>
+
+  <script>
+    const STORES = [
+      { id: "suji", region: "suji", regionLabel: "용인 수지", name: "아이스박스 수지점", address: "경기 용인시 수지구 신봉3로 1", map: "http://place.map.kakao.com/1945997272" },
+      { id: "sinbong", region: "suji", regionLabel: "용인 수지", name: "아이스박스 신봉점", address: "경기 용인시 수지구 신봉2로 26", map: "http://place.map.kakao.com/648222927" },
+      { id: "wellstone", region: "suji", regionLabel: "용인 수지", name: "아이스박스 웰스톤점", address: "경기 용인시 수지구 신봉2로 60", map: "http://place.map.kakao.com/1869126925" },
+      { id: "beodeulchi", region: "suji", regionLabel: "용인 수지", name: "아이스박스 버들치점", address: "경기 용인시 수지구 성복1로 187", map: "http://place.map.kakao.com/1856475006" },
+      { id: "raon", region: "suji", regionLabel: "용인 수지", name: "아이스박스 라온점", address: "경기 용인시 수지구 성복2로 174", map: "http://place.map.kakao.com/606012633" },
+      { id: "pungdeokcheon", region: "suji", regionLabel: "용인 수지", name: "아이스박스 풍덕천점", address: "경기 용인시 수지구 수지로 166", map: "http://place.map.kakao.com/1194910788" },
+      { id: "sanghyeon", region: "suji", regionLabel: "용인 수지", name: "아이스박스 상현점", address: "경기 용인시 수지구 진산로 26", map: "http://place.map.kakao.com/424817585" },
+      { id: "seosan", region: "seosan", regionLabel: "충남 서산", name: "애니타임 서산읍내점", address: "충남 서산시 안견로 365-10", map: "http://place.map.kakao.com/409567136" }
+    ];
+
+    const grid = document.getElementById("storeGrid");
+    const chips = document.querySelectorAll(".chip");
+
+    function render(filter) {
+      const list = filter === "all" ? STORES : STORES.filter(s => s.region === filter);
+      grid.innerHTML = list.map(s => `
+        <article class="store">
+          <div class="store-head">
+            <h2 class="store-name">해피두배더 ${s.name}</h2>
+            <span class="region">${s.regionLabel}</span>
+          </div>
+          <p class="addr">${s.address}</p>
+          <div class="actions">
+            <a class="action-btn map" href="${s.map}">지도 보기</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        render(chip.dataset.filter);
+      });
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
